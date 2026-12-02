@@ -49,7 +49,23 @@ mkdir -p .claude/skills/sql-coder-cli
 cp SKILL.md .claude/skills/sql-coder-cli/SKILL.md
 ```
 
-A new session picks the skill up on start; a running session keeps the description it loaded at launch.
+**Codex, user level** (every repository):
+
+```bash
+mkdir -p ~/.codex/skills/sql-coder-cli
+cp SKILL.md ~/.codex/skills/sql-coder-cli/SKILL.md
+```
+
+**Codex, repository level** (committed with the project, shared with the team):
+
+```bash
+mkdir -p .agents/skills/sql-coder-cli
+cp SKILL.md .agents/skills/sql-coder-cli/SKILL.md
+```
+
+Codex reads skills from `$CODEX_HOME/skills` (default `~/.codex/skills`) and, inside a repository, from every `.agents/skills` directory between the working directory and the repository root. When both a user-level and a repository-level skill share a name, Codex lists both rather than merging them.
+
+A new session picks the skill up on start; a running session keeps the description it loaded at launch. Codex detects edits automatically — restart it if a change does not appear.
 
 ## Validating the file
 
